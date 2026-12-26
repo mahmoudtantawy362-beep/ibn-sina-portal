@@ -1,5 +1,5 @@
 /**
- * إعدادات الربط السحابي (Supabase) لمعهد ابن سينا ثقة
+ * إعدادات الربط السحابي (Supabase) لمركز ابن سينا ثقة
  * لا تضع service_role key أو كلمات مرور سرية هنا.
  */
 window.IBN_SINA_CONFIG = {
@@ -11,7 +11,7 @@ window.IBN_SINA_CONFIG = {
         "ابن سينا ثقة": "trainee@ibnsina2026.local"
     },
     DEFAULT_DOCTORS: [
-        { id: "doc-1", name: "الأستاذ عبد الفتاح داود", title: "مدير مركز ابن سينا ثقة", specialty: "إدارة المعهد", bio: "", photo_url: "", is_management: true, display_order: 1, is_visible: true },
+        { id: "doc-1", name: "الأستاذ عبد الفتاح داود", title: "مدير مركز ابن سينا ثقة", specialty: "إدارة المركز", bio: "", photo_url: "", is_management: true, display_order: 1, is_visible: true },
         { id: "doc-2", name: "الدكتور محمد حبور", title: "دكتور ومحاضر", specialty: "أساسيات التمريض", bio: "", photo_url: "", is_management: false, display_order: 2, is_visible: true },
         { id: "doc-3", name: "الدكتور علي صلاح", title: "دكتور ومحاضر", specialty: "المصطلحات الطبية", bio: "", photo_url: "", is_management: false, display_order: 3, is_visible: true },
         { id: "doc-4", name: "الدكتور محمود الطنطاوي", title: "دكتور ومحاضر", specialty: "الحاسب الآلي", bio: "", photo_url: "", is_management: false, display_order: 4, is_visible: true },
@@ -26,7 +26,7 @@ window.IBN_SINA_CONFIG = {
         { id: "sub-5", name: "التحاليل الطبية", course_level: "الفرقة الأولى", doctor_id: "doc-6", description: "", display_order: 5, is_visible: true }
     ],
     DEFAULT_ANNOUNCEMENTS: [
-        { id: "ann-1", title: "مرحبًا بكم في معهد ابن سينا ثقة", body: "هذه البوابة مخصصة للمتدربين لمتابعة المحاضرات المصورة وملفات PDF والملازم والمراجعات النهائية ونتائج القبول.", is_pinned: true, is_published: true, created_at: new Date().toISOString() }
+        { id: "ann-1", title: "مرحبًا بكم في مركز ابن سينا ثقة", body: "هذه البوابة مخصصة للمتدربين لمتابعة المحاضرات المصورة وملفات PDF والملازم والمراجعات النهائية ونتائج القبول.", is_pinned: true, is_published: true, created_at: new Date().toISOString() }
     ]
 };
 
