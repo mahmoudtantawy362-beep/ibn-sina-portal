@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>معهد ابن سينا ثقة — بوابة المتدربين</title>
+<title>مركز ابن سينا ثقة — بوابة المتدربين</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <style>
@@ -198,7 +198,7 @@ video {
 
 <div id="login-screen">
     <div class="login-card">
-        <h1>معهد ابن سينا ثقة</h1>
+        <h1>مركز ابن سينا ثقة</h1>
         <p>بوابة المتدربين — المحاضرات والملازم</p>
         <form id="login-form">
             <div class="field"><label>اسم المستخدم</label><input id="u" type="text" placeholder="ابن سينا ثقة" required></div>
@@ -213,7 +213,7 @@ video {
     <header>
         <div class="header-inner">
             <div>
-                <h1>معهد ابن سينا ثقة</h1>
+                <h1>مركز ابن سينا ثقة</h1>
                 <span>بوابة المتدربين التعليمية</span>
             </div>
             <button class="btn btn-sm" style="background:rgba(255,255,255,0.16);" onclick="logout()">تسجيل الخروج</button>
@@ -223,8 +223,8 @@ video {
     <div class="nav-bar">
         <div class="nav-inner">
             <button class="tab-btn active" data-t="t-home">الصفحة الرئيسية</button>
-            <button class="tab-btn" data-t="t-about">نبذة عن المعهد</button>
-            <button class="tab-btn" data-t="t-mgmt">إدارة المعهد</button>
+            <button class="tab-btn" data-t="t-about">نبذة عن المركز</button>
+            <button class="tab-btn" data-t="t-mgmt">إدارة المركز</button>
             <button class="tab-btn" data-t="t-faculty">هيئة التدريس والدكاترة</button>
             <button class="tab-btn" data-t="t-subjects">المواد الدراسية</button>
             <button class="tab-btn" data-t="t-videos">المحاضرات المصورة</button>
@@ -241,8 +241,8 @@ video {
     <main>
         <div id="t-home" class="sec active">
             <div class="card">
-                <h2>مرحبًا بكم في معهد ابن سينا ثقة</h2>
-                <p class="muted">هذه المنصة مخصصة للمتدربين لمتابعة المحاضرات المصورة وملفات PDF والملازم والمراجعات النهائية المرفوعة من إدارة المعهد أولًا بأول.</p>
+                <h2>مرحبًا بكم في مركز ابن سينا ثقة</h2>
+                <p class="muted">هذه المنصة مخصصة للمتدربين لمتابعة المحاضرات المصورة وملفات PDF والملازم والمراجعات النهائية المرفوعة من إدارة المركز أولًا بأول.</p>
                 <div class="filters">
                     <select id="f-subject" onchange="renderContents()"><option value="">كل المواد الدراسية</option></select>
                     <select id="f-doctor" onchange="renderContents()"><option value="">كل الدكاترة والمحاضرين</option></select>
@@ -254,8 +254,8 @@ video {
             </div>
         </div>
 
-        <div id="t-about" class="sec"><div class="card"><h2>نبذة عن المعهد</h2><p>معهد ابن سينا ثقة يقدم برامج تدريبية وتعليمية متكاملة في المجالات الطبية والتمريضية والحاسب الآلي، بإشراف نخبة من الدكاترة والمحاضرين المتخصصين.</p></div></div>
-        <div id="t-mgmt" class="sec"><div class="card"><h2>إدارة المعهد</h2><div id="mgmt-grid" class="grid"></div></div></div>
+        <div id="t-about" class="sec"><div class="card"><h2>نبذة عن المركز</h2><p>مركز ابن سينا ثقة يقدم برامج تدريبية وتعليمية متكاملة في المجالات الطبية والتمريضية والحاسب الآلي، بإشراف نخبة من الدكاترة والمحاضرين المتخصصين.</p></div></div>
+        <div id="t-mgmt" class="sec"><div class="card"><h2>إدارة المركز</h2><div id="mgmt-grid" class="grid"></div></div></div>
         <div id="t-faculty" class="sec"><div class="card"><h2>هيئة التدريس — الدكاترة والمحاضرون</h2><div id="faculty-grid" class="grid"></div></div></div>
         <div id="t-subjects" class="sec"><div class="card"><h2>المواد الدراسية</h2><div id="subjects-grid" class="grid"></div></div></div>
         <div id="t-videos" class="sec"><div class="card"><h2>المحاضرات المصورة</h2><div id="videos-list"></div></div></div>
@@ -266,7 +266,7 @@ video {
         
         <div id="t-results" class="sec">
             <div class="card">
-                <h2>نتائج القبول بمعهد ابن سينا ثقة</h2>
+                <h2>نتائج القبول بمركز ابن سينا ثقة</h2>
                 <input id="res-search" placeholder="ابحث باسم المتدرب..." oninput="renderResults()" style="margin-bottom:12px;">
                 <div id="results-public-list"></div>
             </div>
@@ -274,7 +274,7 @@ video {
         <div id="t-register" class="sec">
             <div class="card">
                 <h2>طلب تسجيل متدرب جديد</h2>
-                <p class="muted">يتم إرسال الطلب إلى إدارة المعهد للمراجعة والاعتماد. لا يتم تفعيل الحساب تلقائيًا قبل موافقة الإدارة.</p>
+                <p class="muted">يتم إرسال الطلب إلى إدارة المركز للمراجعة والاعتماد. لا يتم تفعيل الحساب تلقائيًا قبل موافقة الإدارة.</p>
                 <form id="reg-form">
                     <div class="field"><label>الاسم الرباعي</label><input id="reg-name" required placeholder="مثال: أحمد محمد علي حسن"></div>
                     <div class="field"><label>الرقم القومي (14 رقمًا)</label><input id="reg-nid" required pattern="[0-9]{14}" maxlength="14" placeholder="12345678901234"></div>
@@ -285,7 +285,7 @@ video {
             </div>
         </div>
 
-        <div id="t-contact" class="sec"><div class="card"><h2>تواصل معنا</h2><p>للاستفسارات والدعم الفني يرجى التواصل مباشرة مع إدارة معهد ابن سينا ثقة.</p></div></div>
+        <div id="t-contact" class="sec"><div class="card"><h2>تواصل معنا</h2><p>للاستفسارات والدعم الفني يرجى التواصل مباشرة مع إدارة مركز ابن سينا ثقة.</p></div></div>
     </main>
 </div>
 
@@ -397,7 +397,7 @@ function renderContentCard(c) {
     <div class="item-card">
         <h3>${esc(c.title)}</h3>
         <span class="pill">${esc(sub ? sub.name : 'عام')}</span>
-        <span class="pill">${esc(doc ? doc.name : 'إدارة المعهد')}</span>
+        <span class="pill">${esc(doc ? doc.name : 'إدارة المركز')}</span>
         ${dateStr ? `<span class="muted" style="margin-right:6px;">${dateStr}</span>` : ''}
         ${c.description ? `<p style="margin:8px 0 0;font-size:14px;">${esc(c.description)}</p>` : ''}
         ${media}
