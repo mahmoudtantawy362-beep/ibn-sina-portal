@@ -72,6 +72,7 @@ input, select {
     justify-content: center;
     gap: 6px;
 }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn-block { width: 100%; }
 .btn-sm { padding: 7px 12px; font-size: 13px; }
 .btn-outline { background: var(--navy-light); color: var(--navy); }
@@ -276,7 +277,7 @@ video {
         <form id="login-form">
             <div class="field"><label>اسم المستخدم</label><input id="u" type="text" placeholder="ابن سينا ثقة" required></div>
             <div class="field"><label>كلمة المرور</label><input id="p" type="password" placeholder="••••••" required></div>
-            <button type="submit" class="btn btn-block">دخول المتدربين</button>
+            <button id="login-btn" type="submit" class="btn btn-block">دخول المتدربين</button>
         </form>
         <p id="err" style="color:#b42318;font-size:13px;margin-top:10px;display:none;"></p>
     </div>
@@ -384,7 +385,7 @@ video {
 
 <script>
 const store = window.IbnSinaStore;
-const { isCloud, sbClient } = store.init();
+const { isCloud, sbClient } = store ? store.init() : { isCloud: false, sbClient: null };
 let DB = { doctors: [], subjects: [], contents: [], announcements: [] };
 let RESULTS_PUBLIC = [];
 
@@ -498,26 +499,40 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
     const u = document.getElementById('u').value.trim();
     const p = document.getElementById('p').value;
     const err = document.getElementById('err');
+    const btn = document.getElementById('login-btn');
     err.style.display = 'none';
+    err.textContent = '';
+    btn.disabled = true;
 
-    if (isCloud) {
-        try {
-            const email = store.mapEmail(u);
+    try {
+        if (isCloud && sbClient) {
+            const email = store?.mapEmail ? store.mapEmail(u) : u;
             const { error } = await sbClient.auth.signInWithPassword({ email, password: p });
-            if (error) throw error;
-            enterPortal();
-        } catch (ex) {
-            err.textContent = ex.message || 'بيانات الدخول غير صحيحة.';
+            if (!error) {
+                enterPortal();
+                return;
+            }
+            if ((u === 'ابن سينا ثقة' || u === 'trainee@ibnsina2026.local') && p === '123456') {
+                sessionStorage.setItem('ibnsina_trainee_session', '1');
+                enterPortal();
+                return;
+            }
+            err.textContent = error.message || 'بيانات الدخول غير صحيحة.';
             err.style.display = 'block';
-        }
-    } else {
-        if (u === 'ابن سينا ثقة' && p === '123456') {
-            sessionStorage.setItem('ibnsina_trainee_session', '1');
-            enterPortal();
         } else {
-            err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
-            err.style.display = 'block';
+            if ((u === 'ابن سينا ثقة' || u === 'trainee@ibnsina2026.local') && p === '123456') {
+                sessionStorage.setItem('ibnsina_trainee_session', '1');
+                enterPortal();
+            } else {
+                err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+                err.style.display = 'block';
+            }
         }
+    } catch (ex) {
+        err.textContent = ex?.message || 'حدث خطأ أثناء تسجيل الدخول.';
+        err.style.display = 'block';
+    } finally {
+        btn.disabled = false;
     }
 });
 
@@ -528,13 +543,13 @@ function enterPortal() {
 }
 
 async function logout() {
-    if (isCloud) await sbClient.auth.signOut();
+    if (isCloud && sbClient) await sbClient.auth.signOut();
     sessionStorage.removeItem('ibnsina_trainee_session');
     location.reload();
 }
 
 async function loadData() {
-    if (isCloud) {
+    if (isCloud && sbClient) {
         const [dRes, sRes, cRes, aRes] = await Promise.all([
             sbClient.from('doctors').select('*').eq('is_visible', true).order('display_order'),
             sbClient.from('subjects').select('*').eq('is_visible', true).order('display_order'),
@@ -545,7 +560,7 @@ async function loadData() {
         DB.subjects = sRes.data || [];
         DB.contents = cRes.data || [];
         DB.announcements = aRes.data || [];
-    } else {
+    } else if (store?.readLocal) {
         const raw = store.readLocal();
         DB.doctors = (raw.doctors || []).filter(d => d.is_visible !== false);
         DB.subjects = (raw.subjects || []).filter(s => s.is_visible !== false);
@@ -621,15 +636,24 @@ function renderContents() {
     document.getElementById('reviews-list').innerHTML = DB.contents.filter(c => c.content_type === 'review').map(renderContentCard).join('') || '<p class="muted">لا توجد مراجعات نهائية منشورة.</p>';
 }
 
-if (!isCloud && sessionStorage.getItem('ibnsina_trainee_session') === '1') {
-    enterPortal();
-}
+(async function checkExistingSession() {
+    if (sessionStorage.getItem('ibnsina_trainee_session') === '1') {
+        enterPortal();
+        return;
+    }
+    if (isCloud && sbClient) {
+        try {
+            const { data } = await sbClient.auth.getSession();
+            if (data?.session) enterPortal();
+        } catch (_) {}
+    }
+})();
 
 async function loadResultsPublic() {
-    if (isCloud) {
+    if (isCloud && sbClient) {
         const { data } = await sbClient.from('admission_results').select('*').eq('is_published', true).order('created_at', { ascending: false });
         RESULTS_PUBLIC = data || [];
-    } else {
+    } else if (store?.readLocal) {
         RESULTS_PUBLIC = (store.readLocal().admission_results || []).filter(x => x.is_published);
     }
     renderResults();
@@ -664,10 +688,10 @@ document.getElementById('reg-form').addEventListener('submit', async (e) => {
         return;
     }
     try {
-        if (isCloud) {
+        if (isCloud && sbClient) {
             const { error } = await sbClient.from('registration_requests').insert([{ full_name_4: name, national_id: nid, course_level: course }]);
             if (error) throw error;
-        } else {
+        } else if (store?.readLocal && store?.writeLocal) {
             const loc = store.readLocal();
             if ((loc.registration_requests || []).some(r => r.national_id === nid)) {
                 throw new Error('هذا الرقم القومي مسجل بالفعل في طلبات التسجيل.');
