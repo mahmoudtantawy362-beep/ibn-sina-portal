@@ -520,6 +520,7 @@ function esc(s) {
 
 function normName(s) {
     return String(s || '')
+        .replace(/[\u00A0\u200B-\u200F\u202A-\u202E\uFEFF]/g, ' ')
         .trim()
         .replace(/\s+/g, ' ')
         .replace(/[أإآ]/g, 'ا')
@@ -727,6 +728,8 @@ document.getElementById('login-form').addEventListener('submit', async function(
         return;
     }
 
+    const cleanU = u.replace(/[\u00A0\u200B-\u200F\u202A-\u202E\uFEFF]/g, ' ').trim();
+    const cleanP = p.replace(/\D/g, '').trim();
     btn.disabled = true;
     try {
         let approved = null;
@@ -734,24 +737,38 @@ document.getElementById('login-form').addEventListener('submit', async function(
             const res = await sbClient
                 .from('registration_requests')
                 .select('full_name_4, national_id, status, role')
-                .eq('national_id', p)
+                .eq('national_id', cleanP)
                 .eq('status', 'approved')
                 .maybeSingle();
-            if (res.data && normName(res.data.full_name_4) === normName(u)) {
+            if (res.error) {
+                err.textContent = 'خطأ في الاتصال بقاعدة البيانات: ' + (res.error.message || '');
+                err.style.display = 'block';
+                return;
+            }
+            if (!res.data) {
+                err.textContent = 'الرقم القومي غير موجود أو لم يتم اعتماده بعد من إدارة المركز.';
+                err.style.display = 'block';
+                return;
+            }
+            if (normName(res.data.full_name_4) === normName(cleanU)) {
                 approved = res.data;
+            } else {
+                err.textContent = 'الرقم القومي معتمد، لكن الاسم لا يطابق المسجل في قاعدة البيانات.';
+                err.style.display = 'block';
+                return;
             }
         } else if (store && store.readLocal) {
             const loc = store.readLocal();
             const reqs = loc.registration_requests || [];
             approved = reqs.find(function(r) {
-                return r.status === 'approved' && r.national_id === p && normName(r.full_name_4) === normName(u);
+                return r.status === 'approved' && r.national_id === cleanP && normName(r.full_name_4) === normName(cleanU);
             });
         }
 
         if (approved) {
             CURRENT_USER = {
-                name: approved.full_name_4 || u,
-                nid: p,
+                name: approved.full_name_4 || cleanU,
+                nid: cleanP,
                 role: approved.role || 'student'
             };
             enterPortal();
@@ -1152,3 +1169,4 @@ async function changeMemberRole(nid, newRole) {
 </script>
 </body>
 </html>
+
