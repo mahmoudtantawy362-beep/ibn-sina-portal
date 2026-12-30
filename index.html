@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مركز بن سينا ثقة — بوابة المتدربين</title>
+<title>مركز بن سينا ثقة — بوابة المتدربين </title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root {
     --navy: #163a5f;
@@ -31,362 +30,116 @@ body {
     line-height: 1.6;
     -webkit-user-select: none;
     user-select: none;
+    -webkit-touch-callout: none;
 }
 #login-screen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: linear-gradient(135deg, #163a5f 0%, #245b8f 100%);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: linear-gradient(135deg, #163a5f 0%, #245b8f 100%);
 }
 .login-card {
-    background: #fff;
-    width: 100%;
-    max-width: 430px;
-    border-radius: 22px;
-    padding: 32px 24px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.22);
-    text-align: center;
+    background: #fff; width: 100%; max-width: 430px; border-radius: 22px;
+    padding: 32px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.22); text-align: center;
 }
 .login-card h1 { margin: 8px 0 4px; font-size: 24px; color: var(--navy-dark); }
 .login-card p { margin: 0 0 20px; font-size: 14px; color: var(--muted); }
 .field { text-align: right; margin-bottom: 14px; }
 .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
 input, select {
-    width: 100%;
-    padding: 11px 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    font: inherit;
-    font-size: 14px;
-    -webkit-user-select: text;
-    user-select: text;
+    width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1;
+    border-radius: 10px; font: inherit; font-size: 14px;
+    -webkit-user-select: text; user-select: text;
 }
 .btn {
-    border: 0;
-    border-radius: 10px;
-    padding: 11px 18px;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    background: var(--navy);
-    color: #fff;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+    border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-size: 14px; font-weight: 700;
+    cursor: pointer; background: var(--navy); color: #fff; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
-.btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn-block { width: 100%; }
 .btn-sm { padding: 7px 12px; font-size: 13px; }
 .btn-outline { background: var(--navy-light); color: var(--navy); }
-.auth-switch {
-    margin-top: 14px;
-    font-size: 13px;
-    color: var(--muted);
-}
-.auth-switch button {
-    background: none;
-    border: 0;
-    color: var(--navy);
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: underline;
-    padding: 0;
-}
+.auth-switch { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.auth-switch button { background: none; border: 0; color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; padding: 0; }
 
-#portal { display: none; }
-header {
-    background: var(--navy-dark);
-    color: #fff;
-    padding: 18px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-}
-.header-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-}
+#portal { display: none; position: relative; }
+header { background: var(--navy-dark); color: #fff; padding: 18px 16px; position: sticky; top: 0; z-index: 50; }
+.header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .header-inner h1 { margin: 0; font-size: 20px; }
 .header-inner span { font-size: 13px; opacity: 0.85; }
-.nav-bar {
-    background: #fff;
-    border-bottom: 1px solid var(--border);
-    overflow-x: auto;
-    white-space: nowrap;
-}
-.nav-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    gap: 6px;
-    padding: 10px 12px;
-}
-.tab-btn {
-    border: 0;
-    background: #f1f5f9;
-    color: var(--text);
-    padding: 8px 14px;
-    border-radius: 999px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-}
+.nav-bar { background: #fff; border-bottom: 1px solid var(--border); overflow-x: auto; white-space: nowrap; }
+.nav-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 6px; padding: 10px 12px; }
+.tab-btn { border: 0; background: #f1f5f9; color: var(--text); padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
 .tab-btn.active { background: var(--navy); color: #fff; }
 
 main { max-width: 1100px; margin: 20px auto; padding: 0 14px 40px; }
 .sec { display: none; }
 .sec.active { display: block; }
-.card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 16px;
-}
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
 .card h2 { margin: 0 0 12px; font-size: 19px; color: var(--navy-dark); }
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 14px;
-}
-.doc-card {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-    background: #fafbfd;
-}
-.doc-avatar {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: var(--navy);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    font-weight: 800;
-    margin-bottom: 10px;
-    object-fit: cover;
-}
-.doc-card h3 { margin: 0 0 4px; font-size: 16px; color: var(--navy-dark); }
-.pill {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    background: var(--navy-light);
-    color: var(--navy);
-    margin: 3px 0;
-}
-.item-card {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 12px;
-    background: #fff;
-}
-.item-card h3 { margin: 0 0 6px; font-size: 16px; }
-video {
-    width: 100%;
-    max-height: 440px;
-    background: #000;
-    border-radius: 10px;
-    margin-top: 10px;
-    user-select: none;
-    -webkit-user-select: none;
-}
-.filters {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
-}
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.doc-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fafbfd; }
+.doc-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; margin-bottom: 10px; object-fit: cover; }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--navy-light); color: var(--navy); margin: 3px 0; }
+.item-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; background: #fff; position: relative; overflow: hidden; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 14px; }
 .muted { color: var(--muted); font-size: 13px; }
+video { width: 100%; max-height: 440px; background: #000; border-radius: 10px; margin-top: 10px; }
 
-/* عارض PDF بدون علامة مائية وبعرض كامل وواضح */
-.pdf-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: none;
+/* علامة مائية خفيفة باسم المتدرب ورقمه القومي لمنع التصوير والتسريب */
+#watermark-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 99998;
+    overflow: hidden; opacity: 0.14; display: none;
+    background-repeat: repeat;
 }
+
+/* عارض PDF محمي يعرض العربي بشكل سليم بدون تقطيع + بدون أزرار تحميل أو تبويب خارجي */
+.pdf-modal { position: fixed; inset: 0; z-index: 9999; display: none; }
 .pdf-modal.is-open { display: block; }
-.pdf-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.85);
-}
+.pdf-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.9); }
 .pdf-panel {
-    position: relative;
-    z-index: 1;
-    width: min(1150px, 98vw);
-    height: min(94vh, 940px);
-    margin: 3vh auto;
-    background: #0f172a;
-    color: #f8fafc;
-    border-radius: 14px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    position: relative; z-index: 1; width: min(1150px, 98vw); height: min(94vh, 940px);
+    margin: 3vh auto; background: #0f172a; color: #f8fafc; border-radius: 14px;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
 }
 .pdf-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    background: #1e293b;
-    flex-wrap: wrap;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 16px; background: #1e293b; flex-wrap: wrap;
 }
 .pdf-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.pdf-btn {
-    border: 0;
-    border-radius: 8px;
-    padding: 8px 14px;
-    cursor: pointer;
-    background: #334155;
-    color: #fff;
-    font: inherit;
-    font-size: 13px;
-}
-.pdf-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.pdf-btn { border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; background: #334155; color: #fff; font: inherit; font-size: 13px; }
 .pdf-btn.danger { background: #b91c1c; }
-.pdf-stage {
-    flex: 1;
-    overflow: auto;
-    background: #1e293b;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 16px;
-    user-select: none;
-    -webkit-user-select: none;
-    position: relative;
+.pdf-stage { flex: 1; background: #1e293b; position: relative; overflow: hidden; }
+#pdfIframe { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+#pdfWatermarkOverlay {
+    position: absolute; inset: 0; pointer-events: none; z-index: 5;
+    opacity: 0.16; background-repeat: repeat;
 }
-#pdfCanvas {
-    display: block;
-    background: #fff;
-    max-width: none;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-}
-#pdfIframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    background: #fff;
-    display: none;
-}
-@media print {
-    body, #portal, .pdf-modal, .pdf-stage {
-        display: none !important;
-    }
-}
-
-.doc-picker {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 14px;
-}
-.doc-chip {
-    border: 1px solid var(--border);
-    background: #f8fafc;
-    color: var(--text);
-    border-radius: 999px;
-    padding: 7px 14px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-.doc-chip.active {
-    background: var(--navy);
-    color: #fff;
-    border-color: var(--navy);
-}
-.doc-profile-banner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 16px;
-}
-.doc-stats {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-.group-title {
-    margin: 18px 0 10px;
-    font-size: 16px;
-    color: var(--navy-dark);
-    border-right: 4px solid var(--gold);
-    padding-right: 10px;
-}
-
+.doc-picker { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+.doc-chip { border: 1px solid var(--border); background: #f8fafc; color: var(--text); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+.doc-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+@media print { body, #portal, .pdf-modal { display: none !important; } }
 </style>
 </head>
 <body>
 
+<div id="watermark-layer"></div>
+
 <div id="login-screen">
     <div class="login-card">
         <h1>مركز بن سينا ثقة</h1>
-        <p id="auth-subtitle">بوابة المتدربين بمركز بن سينا ثقة</p>
-
+        <p id="auth-subtitle">بوابة المتدربين المحمية</p>
         <form id="login-form" autocomplete="off">
-            <div class="field">
-                <label>الاسم الرباعي (كما في البطاقة)</label>
-                <input id="u" type="text" placeholder="مثال: أحمد محمد علي حسن" autocomplete="off" required>
-            </div>
-            <div class="field">
-                <label>الرقم القومي (14 رقمًا)</label>
-                <input id="p" type="text" inputmode="numeric" maxlength="14" pattern="[0-9]{14}" placeholder="اكتب الرقم القومي المكون من 14 رقمًا" autocomplete="off" required>
-            </div>
+            <div class="field"><label>الاسم الرباعي (كما في البطاقة)</label><input id="u" type="text" required placeholder="مثال: أحمد محمد علي حسن"></div>
+            <div class="field"><label>الرقم القومي (14 رقمًا)</label><input id="p" type="text" inputmode="numeric" maxlength="14" pattern="[0-9]{14}" required placeholder="12345678901234"></div>
             <button id="login-btn" type="submit" class="btn btn-block">دخول المنصة</button>
             <p id="err" style="color:#b42318;font-size:13px;margin-top:10px;display:none;"></p>
-            <div class="auth-switch">
-                متدرب جديد؟ <button type="button" onclick="toggleAuthMode('register')">سجّل طلب التحاق جديد</button>
-            </div>
+            <div class="auth-switch">متدرب جديد؟ <button type="button" onclick="toggleAuthMode('register')">سجّل طلب التحاق جديد</button></div>
         </form>
-
         <form id="login-reg-form" style="display:none;" autocomplete="off">
-            <div class="field">
-                <label>الاسم الرباعي</label>
-                <input id="lreg-name" type="text" required placeholder="مثال: أحمد محمد علي حسن">
-            </div>
-            <div class="field">
-                <label>الرقم القومي (14 رقمًا)</label>
-                <input id="lreg-nid" type="text" inputmode="numeric" required pattern="[0-9]{14}" maxlength="14" placeholder="12345678901234">
-            </div>
+            <div class="field"><label>الاسم الرباعي</label><input id="lreg-name" type="text" required></div>
+            <div class="field"><label>الرقم القومي (14 رقمًا)</label><input id="lreg-nid" type="text" inputmode="numeric" required pattern="[0-9]{14}" maxlength="14"></div>
             <button type="submit" class="btn btn-block">إرسال طلب التسجيل</button>
             <p id="lreg-msg" style="margin-top:10px;font-size:13px;font-weight:700;"></p>
-            <div class="auth-switch">
-                لديك حساب معتمد؟ <button type="button" onclick="toggleAuthMode('login')">العودة لتسجيل الدخول</button>
-            </div>
+            <div class="auth-switch">لديك حساب معتمد؟ <button type="button" onclick="toggleAuthMode('login')">العودة لتسجيل الدخول</button></div>
         </form>
     </div>
 </div>
@@ -418,7 +171,6 @@ video {
             <button class="tab-btn" data-t="t-ann">الإعلانات والتنبيهات</button>
             <button class="tab-btn" data-t="t-register">تسجيل متدرب جديد</button>
             <button class="tab-btn" data-t="t-contact">تواصل معنا</button>
-            <button class="tab-btn" id="tab-admin-btn" data-t="t-admin" style="display:none;background:#c99a2e;color:#fff;">إدارة الأعضاء (إضافة / اعتماد / حذف)</button>
         </div>
     </div>
 
@@ -426,37 +178,30 @@ video {
         <div id="t-home" class="sec active">
             <div class="card">
                 <h2>مرحبًا بكم في مركز بن سينا ثقة</h2>
-                <p class="muted">هذه المنصة مخصصة للمتدربين لمتابعة المحاضرات المصورة وملفات PDF والملازم والمراجعات النهائية المرفوعة من إدارة المركز أولًا بأول.</p>
                 <div class="filters">
                     <select id="f-subject" onchange="renderContents()"><option value="">كل المواد الدراسية</option></select>
                     <select id="f-doctor" onchange="renderContents()"><option value="">كل الدكاترة والمحاضرين</option></select>
                 </div>
             </div>
-            <div class="card">
-                <h2>أحدث المحاضرات والملفات المنشورة</h2>
-                <div id="home-latest"></div>
-            </div>
+            <div class="card"><h2>أحدث المحاضرات والملفات المنشورة</h2><div id="home-latest"></div></div>
         </div>
-
-        <div id="t-about" class="sec"><div class="card"><h2>نبذة عن المركز</h2><p>مركز بن سينا ثقة للتدريب المهني يقدم برامج تدريبية وتعليمية متكاملة بإشراف نخبة من الدكاترة والمحاضرين المتخصصين وهو أول مركز تدريب معتمد بمحافظة البحيرة برخصة رقم (٤٥) من وزارة العمل المصرية</p></div></div>
+        <div id="t-about" class="sec"><div class="card"><h2>نبذة عن المركز</h2><p>مركز بن سينا ثقة للتدريب المهني — أول مركز تدريب معتمد بمحافظة البحيرة برخصة رقم (٤٥) من وزارة العمل المصرية.</p></div></div>
         <div id="t-mgmt" class="sec"><div class="card"><h2>إدارة المركز</h2><div id="mgmt-grid" class="grid"></div></div></div>
-        <div id="t-faculty" class="sec"><div class="card"><h2>هيئة التدريس — الدكاترة والمحاضرون</h2><div id="faculty-grid" class="grid"></div></div></div>
+        <div id="t-faculty" class="sec"><div class="card"><h2>هيئة التدريس</h2><div id="faculty-grid" class="grid"></div></div></div>
         <div id="t-by-doctor" class="sec">
             <div class="card">
                 <h2>عرض مخصص لكل دكتور</h2>
-                <p class="muted">اختر الدكتور لعرض محاضراته المصورة، ملفات PDF، الملازم، والمراجعات النهائية بشكل مستقل ومنظم.</p>
                 <div id="doc-picker" class="doc-picker"></div>
                 <div class="filters">
-                    <select id="doc-view-select" onchange="selectDoctorView(this.value)"><option value="">اختر الدكتور...</option></select>
+                    <select id="doc-view-select" onchange="selectDoctorView(this.value)"></select>
                     <select id="doc-type-filter" onchange="renderDoctorWorkspace()">
-                        <option value="">كل أنواع المحتوى</option>
-                        <option value="video">المحاضرات المصورة</option>
-                        <option value="pdf">ملفات PDF</option>
-                        <option value="handout">الملازم والمذكرات</option>
-                        <option value="review">المراجعات النهائية</option>
+                        <option value="">كل الأنواع</option>
+                        <option value="video">فيديوهات</option>
+                        <option value="pdf">PDF</option>
+                        <option value="handout">ملازم</option>
+                        <option value="review">مراجعات</option>
                     </select>
                 </div>
-                <div id="doc-profile-banner"></div>
                 <div id="doc-workspace"></div>
             </div>
         </div>
@@ -465,98 +210,39 @@ video {
         <div id="t-pdfs" class="sec"><div class="card"><h2>مكتبة ملفات PDF</h2><div id="pdfs-list"></div></div></div>
         <div id="t-handouts" class="sec"><div class="card"><h2>الملازم والمذكرات</h2><div id="handouts-list"></div></div></div>
         <div id="t-reviews" class="sec"><div class="card"><h2>المراجعات النهائية</h2><div id="reviews-list"></div></div></div>
-        <div id="t-ann" class="sec"><div class="card"><h2>الإعلانات والتنبيهات</h2><div id="ann-list"></div></div></div>
-
-        <div id="t-results" class="sec">
-            <div class="card">
-                <h2>نتائج القبول بمركز بن سينا ثقة</h2>
-                <input id="res-search" placeholder="ابحث باسم المتدرب..." oninput="renderResults()" style="margin-bottom:12px;">
-                <div id="results-public-list"></div>
-            </div>
-        </div>
-
+        <div id="t-ann" class="sec"><div class="card"><h2>الإعلانات</h2><div id="ann-list"></div></div></div>
+        <div id="t-results" class="sec"><div class="card"><h2>نتائج القبول</h2><input id="res-search" placeholder="ابحث باسم المتدرب..." oninput="renderResults()"><div id="results-public-list"></div></div></div>
         <div id="t-register" class="sec">
             <div class="card">
                 <h2>طلب تسجيل متدرب جديد</h2>
-                <p class="muted">يتم إرسال الطلب إلى إدارة المركز للمراجعة والاعتماد. لا يتم تفعيل الحساب تلقائيًا قبل موافقة الإدارة.</p>
                 <form id="reg-form">
-                    <div class="field"><label>الاسم الرباعي</label><input id="reg-name" required placeholder="مثال: أحمد محمد علي حسن"></div>
-                    <div class="field"><label>الرقم القومي (14 رقمًا)</label><input id="reg-nid" required pattern="[0-9]{14}" maxlength="14" placeholder="12345678901234"></div>
+                    <div class="field"><label>الاسم الرباعي</label><input id="reg-name" required></div>
+                    <div class="field"><label>الرقم القومي</label><input id="reg-nid" required pattern="[0-9]{14}" maxlength="14"></div>
                     <button type="submit" class="btn btn-block">إرسال طلب التسجيل</button>
                 </form>
                 <p id="reg-msg" style="margin-top:10px;font-size:13px;font-weight:700;"></p>
             </div>
         </div>
-
-        <div id="t-contact" class="sec"><div class="card"><h2>تواصل معنا</h2><p>للاستفسارات والدعم الفني يرجى التواصل مباشرة مع إدارة مركز بن سينا ثقة.</p></div></div>
-
-        <div id="t-admin" class="sec">
-            <div class="card">
-                <h2>إضافة متدرب / دكتور جديد وتفعيله فورًا</h2>
-                <p class="muted">أدخل الاسم الرباعي كما في البطاقة والرقم القومي واختر الصفة، ليتمكن من الدخول إلى المنصة مباشرة.</p>
-                <form id="admin-add-form">
-                    <div class="filters">
-                        <div class="field" style="margin:0;">
-                            <label>الاسم الرباعي</label>
-                            <input id="add-name" type="text" required placeholder="مثال: محمد أحمد علي حسن">
-                        </div>
-                        <div class="field" style="margin:0;">
-                            <label>الرقم القومي (14 رقمًا)</label>
-                            <input id="add-nid" type="text" inputmode="numeric" required pattern="[0-9]{14}" maxlength="14" placeholder="12345678901234">
-                        </div>
-                        <div class="field" style="margin:0;">
-                            <label>الصفة</label>
-                            <select id="add-role">
-                                <option value="student">متدرب</option>
-                                <option value="doctor">دكتور / محاضر</option>
-                                <option value="manager">مدير المركز</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn" style="background:#1e7e34;">إضافة وتفعيل فورًا</button>
-                    <p id="add-msg" style="margin:10px 0 0;font-size:13px;font-weight:700;"></p>
-                </form>
-            </div>
-
-            <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-                    <h2 style="margin:0;">إدارة الأعضاء والمشتركين</h2>
-                    <button type="button" class="btn btn-outline btn-sm" onclick="loadAdminMembers()">تحديث القائمة</button>
-                </div>
-                <p class="muted">يمكنك من هنا اعتماد المتدربين الجدد، أو حذف أي متدرب لم يدفع أو غير مشترك فورًا لمنع دخوله إلى المنصة.</p>
-                <div class="filters">
-                    <input id="admin-search" type="text" placeholder="ابحث بالاسم أو الرقم القومي..." oninput="renderAdminMembers()">
-                    <select id="admin-role-filter" onchange="renderAdminMembers()">
-                        <option value="">كل الصفات (متدربين / دكاترة / إدارة)</option>
-                        <option value="student">متدرب</option>
-                        <option value="doctor">دكتور</option>
-                        <option value="manager">مدير</option>
-                    </select>
-                </div>
-                <div id="admin-members-list"></div>
-            </div>
-        </div>
+        <div id="t-contact" class="sec"><div class="card"><h2>تواصل معنا</h2><p>للاستفسارات يرجى التواصل مع إدارة مركز بن سينا ثقة.</p></div></div>
     </main>
 </div>
 
+<!-- عارض PDF محمي: بدون زر تحميل وبدون فتح في تبويب خارجي، مع علامة مائية باسم المتدرب -->
 <div id="pdfViewerModal" class="pdf-modal" dir="rtl" aria-hidden="true">
     <div class="pdf-backdrop"></div>
     <div class="pdf-panel">
         <div class="pdf-header">
             <div>
                 <strong id="pdfTitle">عرض المحاضرة</strong>
-                <span id="pdfPageInfo" style="margin-right:10px;opacity:0.85;">صفحة 1 من 1</span>
+                <span id="pdfStatus" style="margin-right:10px;opacity:0.85;font-size:13px;">عرض محمي داخل المنصة</span>
             </div>
             <div class="pdf-controls">
-                <button type="button" id="pdfZoomOutBtn" class="pdf-btn" title="تصغير">-</button>
-                <button type="button" id="pdfZoomInBtn" class="pdf-btn" title="تكبير">+</button>
-                <button type="button" id="pdfPrevBtn" class="pdf-btn">السابق</button>
-                <button type="button" id="pdfNextBtn" class="pdf-btn">التالي</button>
+                <button type="button" id="pdfAltBtn" class="pdf-btn">تبديل العارض (Google Docs)</button>
                 <button type="button" id="pdfCloseBtn" class="pdf-btn danger">إغلاق</button>
             </div>
         </div>
-        <div id="pdfStage" class="pdf-stage">
-            <canvas id="pdfCanvas"></canvas>
+        <div class="pdf-stage">
+            <div id="pdfWatermarkOverlay"></div>
             <iframe id="pdfIframe" title="عرض الملف"></iframe>
         </div>
     </div>
@@ -567,126 +253,86 @@ const store = window.IbnSinaStore;
 const { isCloud, sbClient } = store ? store.init() : { isCloud: false, sbClient: null };
 let DB = { doctors: [], subjects: [], contents: [], announcements: [] };
 let RESULTS_PUBLIC = [];
-let ADMIN_MEMBERS = [];
 let SELECTED_DOCTOR_ID = '';
-/* متغير جلسة مؤقت في الذاكرة فقط — يختفي عند أي تحديث أو إعادة فتح للصفحة */
 let CURRENT_USER = null;
 
-/* إجراءات ردع خفيفة ضد النسخ والقائمة اليمنى والتقاط الشاشة عند تبديل التبويب */
-(function applyLightScreenGuard() {
-    document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
-    document.addEventListener('copy', function(e) { e.preventDefault(); });
-    document.addEventListener('visibilitychange', function() {
-        const portal = document.getElementById('portal');
-        if (!portal || portal.style.display === 'none') return;
-        portal.style.opacity = document.hidden ? '0' : '1';
+/* === طبقات الحماية والردع === */
+(function enableSecurityGuards() {
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('copy', e => e.preventDefault());
+    document.addEventListener('cut', e => e.preventDefault());
+    document.addEventListener('dragstart', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+        const k = (e.key || '').toLowerCase();
+        if (k === 'f12' || k === 'printscreen' || ((e.ctrlKey || e.metaKey) && ['s','p','u','c','a'].includes(k)) || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i','j','c'].includes(k))) {
+            e.preventDefault();
+            return false;
+        }
+    });
+    document.addEventListener('visibilitychange', () => {
+        const p = document.getElementById('portal');
+        if (p && p.style.display !== 'none') p.style.opacity = document.hidden ? '0' : '1';
     });
 })();
 
+function buildWatermarkDataUrl(text) {
+    const c = document.createElement('canvas');
+    c.width = 360; c.height = 200;
+    const ctx = c.getContext('2d');
+    ctx.translate(180, 100);
+    ctx.rotate(-0.42);
+    ctx.font = 'bold 18px Cairo, Arial, sans-serif';
+    ctx.fillStyle = '#0f2944';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, 0, 0);
+    ctx.font = '13px Cairo, Arial, sans-serif';
+    ctx.fillText('مركز بن سينا ثقة — محمي', 0, 22);
+    return c.toDataURL('image/png');
+}
+
+function applyWatermark(user) {
+    const mask = user.nid ? (user.nid.slice(0,3) + '*****' + user.nid.slice(-3)) : '';
+    const url = buildWatermarkDataUrl(`${user.name} | ${mask}`);
+    const bg = `url(${url})`;
+    const wm = document.getElementById('watermark-layer');
+    wm.style.backgroundImage = bg;
+    wm.style.display = 'block';
+    const pwm = document.getElementById('pdfWatermarkOverlay');
+    if (pwm) pwm.style.backgroundImage = bg;
+}
+
 function esc(s) {
-    return String(s || '').replace(/[&<>"']/g, function(c) {
-        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
+    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
 function normName(s) {
-    return String(s || '')
-        .replace(/[\u00A0\u200B-\u200F\u202A-\u202E\uFEFF]/g, ' ')
-        .trim()
-        .replace(/\s+/g, ' ')
-        .replace(/[أإآ]/g, 'ا')
-        .replace(/ة/g, 'ه')
-        .replace(/ى/g, 'ي');
+    return String(s || '').replace(/[\u00A0\u200B-\u200F\u202A-\u202E\uFEFF]/g, ' ').trim().replace(/\s+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
 }
-
 function toggleAuthMode(mode) {
-    const loginForm = document.getElementById('login-form');
-    const regForm = document.getElementById('login-reg-form');
-    const subtitle = document.getElementById('auth-subtitle');
-    if (mode === 'register') {
-        loginForm.style.display = 'none';
-        regForm.style.display = 'block';
-        subtitle.textContent = 'تقديم طلب تسجيل متدرب جديد';
-    } else {
-        regForm.style.display = 'none';
-        loginForm.style.display = 'block';
-        subtitle.textContent = 'بوابة المتدربين بمركز بن سينا ثقة';
-    }
+    document.getElementById('login-form').style.display = mode === 'register' ? 'none' : 'block';
+    document.getElementById('login-reg-form').style.display = mode === 'register' ? 'block' : 'none';
 }
-
-function getStudentSessionInfo() {
-    if (!CURRENT_USER) {
-        return { name: '', nid: '', role: 'student' };
-    }
-    return {
-        name: CURRENT_USER.name || '',
-        nid: CURRENT_USER.nid || '',
-        role: CURRENT_USER.role || 'student'
-    };
-}
-
 function roleLabel(role) {
-    if (role === 'manager') return 'مدير المركز';
-    if (role === 'doctor') return 'دكتور / محاضر';
-    return 'متدرب';
+    return role === 'manager' ? 'مدير المركز' : (role === 'doctor' ? 'دكتور / محاضر' : 'متدرب');
 }
 
 const PdfViewer = (function() {
-    if (window.pdfjsLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc =
-            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    }
     const modal = document.getElementById("pdfViewerModal");
-    const stage = document.getElementById("pdfStage");
-    const canvas = document.getElementById("pdfCanvas");
     const iframe = document.getElementById("pdfIframe");
-    const ctx = canvas.getContext("2d");
     const titleEl = document.getElementById("pdfTitle");
-    const pageInfoEl = document.getElementById("pdfPageInfo");
-    const prevBtn = document.getElementById("pdfPrevBtn");
-    const nextBtn = document.getElementById("pdfNextBtn");
-    const zoomInBtn = document.getElementById("pdfZoomInBtn");
-    const zoomOutBtn = document.getElementById("pdfZoomOutBtn");
+    const statusEl = document.getElementById("pdfStatus");
+    const altBtn = document.getElementById("pdfAltBtn");
     const closeBtn = document.getElementById("pdfCloseBtn");
 
-    let pdfDoc = null, currentPage = 1, rendering = false, currentScale = 1.35;
+    let currentUrl = "";
+    let useGoogleViewer = false;
 
-    async function renderPage(num) {
-        if (!pdfDoc || rendering) return;
-        rendering = true;
-        try {
-            const page = await pdfDoc.getPage(num);
-            const unscaled = page.getViewport({ scale: 1 });
-            const stageW = Math.max(stage.clientWidth - 40, 320);
-            const fitScale = Math.min(Math.max(stageW / unscaled.width, 0.8), 2.2);
-            const scale = currentScale || fitScale;
-            const viewport = page.getViewport({ scale: scale });
-            const outputScale = window.devicePixelRatio || 1;
-            canvas.width = Math.floor(viewport.width * outputScale);
-            canvas.height = Math.floor(viewport.height * outputScale);
-            canvas.style.width = Math.floor(viewport.width) + "px";
-            canvas.style.height = Math.floor(viewport.height) + "px";
-            ctx.setTransform(outputScale, 0, 0, outputScale, 0, 0);
-            ctx.clearRect(0, 0, viewport.width, viewport.height);
-            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-            currentPage = num;
-            pageInfoEl.textContent = "صفحة " + currentPage + " من " + pdfDoc.numPages;
-            prevBtn.disabled = currentPage <= 1;
-            nextBtn.disabled = currentPage >= pdfDoc.numPages;
-        } finally {
-            rendering = false;
-        }
-    }
-
-    async function resolveViewerUrl(rawUrl) {
+    async function resolveUrl(rawUrl) {
         if (!rawUrl) return "";
         if (!isCloud || !sbClient) return rawUrl;
         const bucket = (window.IBN_SINA_CONFIG && window.IBN_SINA_CONFIG.STORAGE_BUCKET) || "institute-media";
         const marker = "/storage/v1/object/public/" + bucket + "/";
         const idx = rawUrl.indexOf(marker);
-        const objectPath = idx !== -1
-            ? decodeURIComponent(rawUrl.slice(idx + marker.length).split("?")[0])
-            : (rawUrl.indexOf("http") !== 0 ? rawUrl : "");
+        const objectPath = idx !== -1 ? decodeURIComponent(rawUrl.slice(idx + marker.length).split("?")[0]) : (rawUrl.indexOf("http") !== 0 ? rawUrl : "");
         if (!objectPath) return rawUrl;
         try {
             const res = await sbClient.storage.from(bucket).createSignedUrl(objectPath, 300);
@@ -695,85 +341,48 @@ const PdfViewer = (function() {
         return rawUrl;
     }
 
-    async function open(title, pdfUrl) {
+    function applySource() {
+        if (!currentUrl) return;
+        const noToolbar = currentUrl.includes('#') ? '' : '#toolbar=0&navpanes=0&scrollbar=1';
+        if (useGoogleViewer && /^https?:\/\//i.test(currentUrl)) {
+            iframe.src = "https://docs.google.com/gview?embedded=1&url=" + encodeURIComponent(currentUrl);
+            statusEl.textContent = "عارض Google Docs (محمي)";
+        } else {
+            iframe.src = currentUrl + noToolbar;
+            statusEl.textContent = "العرض المباشر الأصلي (محمي)";
+        }
+    }
+
+    async function open(title, rawUrl) {
         titleEl.textContent = title || "عرض المحاضرة";
-        pageInfoEl.textContent = "جاري التحميل...";
-        prevBtn.disabled = true;
-        nextBtn.disabled = true;
-        canvas.style.display = "block";
-        iframe.style.display = "none";
-        iframe.src = "";
+        useGoogleViewer = false;
         modal.classList.add("is-open");
         modal.setAttribute("aria-hidden", "false");
-        try {
-            const url = await resolveViewerUrl(pdfUrl);
-            pdfDoc = await pdfjsLib.getDocument({
-                url: url,
-                cMapUrl: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/",
-                cMapPacked: true,
-                standardFontDataUrl: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/"
-            }).promise;
-            const firstPage = await pdfDoc.getPage(1);
-            const unscaled = firstPage.getViewport({ scale: 1 });
-            const stageW = Math.max(stage.clientWidth - 40, 320);
-            currentScale = Math.min(Math.max(stageW / unscaled.width, 1.0), 2.0);
-            await renderPage(1);
-        } catch (ex) {
-            /* fallback: عرض الملف في iframe لو تعذر قراءة الخطوط عبر PDF.js */
-            try {
-                const url = await resolveViewerUrl(pdfUrl);
-                canvas.style.display = "none";
-                iframe.style.display = "block";
-                iframe.src = url;
-                pageInfoEl.textContent = "وضع العرض المباشر";
-            } catch (_) {
-                pageInfoEl.textContent = "تعذر فتح الملف داخل العارض.";
-            }
-        }
+        currentUrl = await resolveUrl(rawUrl);
+        applySource();
     }
 
     function close() {
         modal.classList.remove("is-open");
         modal.setAttribute("aria-hidden", "true");
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
         iframe.src = "";
-        iframe.style.display = "none";
-        canvas.style.display = "block";
-        pdfDoc = null;
+        currentUrl = "";
     }
 
-    prevBtn.addEventListener("click", function() { if (currentPage > 1) renderPage(currentPage - 1); });
-    nextBtn.addEventListener("click", function() { if (pdfDoc && currentPage < pdfDoc.numPages) renderPage(currentPage + 1); });
-    zoomInBtn.addEventListener("click", function() {
-        if (!pdfDoc) return;
-        currentScale = Math.min(currentScale + 0.2, 3.0);
-        renderPage(currentPage);
-    });
-    zoomOutBtn.addEventListener("click", function() {
-        if (!pdfDoc) return;
-        currentScale = Math.max(currentScale - 0.2, 0.7);
-        renderPage(currentPage);
-    });
+    altBtn.addEventListener("click", () => { useGoogleViewer = !useGoogleViewer; applySource(); });
     closeBtn.addEventListener("click", close);
-    stage.addEventListener("contextmenu", function(e) { e.preventDefault(); });
-
-    document.addEventListener("keydown", function(e) {
-        if (!modal.classList.contains("is-open")) return;
-        if ((e.ctrlKey || e.metaKey) && ["s", "p", "u"].indexOf(e.key.toLowerCase()) !== -1) e.preventDefault();
-        if (e.key === "Escape") close();
-    });
-
-    return { open: open, close: close };
+    document.addEventListener("keydown", e => { if (modal.classList.contains("is-open") && e.key === "Escape") close(); });
+    return { open, close };
 })();
 
 function openProtectedPdf(encodedTitle, encodedUrl) {
     PdfViewer.open(decodeURIComponent(encodedTitle || ""), decodeURIComponent(encodedUrl || ""));
 }
 
-document.querySelectorAll('.tab-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-        document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
-        document.querySelectorAll('.sec').forEach(function(s) { s.classList.remove('active'); });
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(btn.dataset.t).classList.add('active');
     });
@@ -784,188 +393,77 @@ document.getElementById('login-form').addEventListener('submit', async function(
     const u = document.getElementById('u').value.trim();
     const p = document.getElementById('p').value.trim();
     const err = document.getElementById('err');
-    const btn = document.getElementById('login-btn');
     err.style.display = 'none';
-    err.textContent = '';
-
-    if (u.split(/\s+/).length < 2) {
-        err.textContent = 'يرجى إدخال الاسم الرباعي كما في البطاقة.';
-        err.style.display = 'block';
-        return;
+    if (!/^[0-9]{14}$/.test(p)) { err.textContent = 'الرقم القومي 14 رقمًا.'; err.style.display = 'block'; return; }
+    let approved = null;
+    if (isCloud && sbClient) {
+        const res = await sbClient.from('registration_requests').select('full_name_4, national_id, status, role').eq('national_id', p).eq('status', 'approved').maybeSingle();
+        if (res.data && normName(res.data.full_name_4) === normName(u)) approved = res.data;
+    } else if (store && store.readLocal) {
+        approved = (store.readLocal().registration_requests || []).find(r => r.status === 'approved' && r.national_id === p && normName(r.full_name_4) === normName(u));
     }
-    if (!/^[0-9]{14}$/.test(p)) {
-        err.textContent = 'يجب أن يتكون الرقم القومي من 14 رقمًا صحيحًا.';
-        err.style.display = 'block';
-        return;
-    }
-
-    const cleanU = u.replace(/[\u00A0\u200B-\u200F\u202A-\u202E\uFEFF]/g, ' ').trim();
-    const cleanP = p.replace(/\D/g, '').trim();
-    btn.disabled = true;
-    try {
-        let approved = null;
-        if (isCloud && sbClient) {
-            const res = await sbClient
-                .from('registration_requests')
-                .select('full_name_4, national_id, status, role')
-                .eq('national_id', cleanP)
-                .eq('status', 'approved')
-                .maybeSingle();
-            if (res.error) {
-                err.textContent = 'خطأ في الاتصال بقاعدة البيانات: ' + (res.error.message || '');
-                err.style.display = 'block';
-                return;
-            }
-            if (!res.data) {
-                err.textContent = 'الرقم القومي غير موجود أو لم يتم اعتماده بعد من إدارة المركز.';
-                err.style.display = 'block';
-                return;
-            }
-            if (normName(res.data.full_name_4) === normName(cleanU)) {
-                approved = res.data;
-            } else {
-                err.textContent = 'الرقم القومي معتمد، لكن الاسم لا يطابق المسجل في قاعدة البيانات.';
-                err.style.display = 'block';
-                return;
-            }
-        } else if (store && store.readLocal) {
-            const loc = store.readLocal();
-            const reqs = loc.registration_requests || [];
-            approved = reqs.find(function(r) {
-                return r.status === 'approved' && r.national_id === cleanP && normName(r.full_name_4) === normName(cleanU);
-            });
-        }
-
-        if (approved) {
-            CURRENT_USER = {
-                name: approved.full_name_4 || cleanU,
-                nid: cleanP,
-                role: approved.role || 'student'
-            };
-            enterPortal();
-            return;
-        }
-
-        err.textContent = 'بيانات غير مطابقة أو لم يتم اعتماد حسابك بعد من إدارة المركز. يمكنك تقديم طلب تسجيل جديد من الأسفل.';
-        err.style.display = 'block';
-    } catch (ex) {
-        err.textContent = (ex && ex.message) || 'حدث خطأ أثناء التحقق من البيانات.';
-        err.style.display = 'block';
-    } finally {
-        btn.disabled = false;
-    }
-});
-
-function enterPortal() {
-    const info = getStudentSessionInfo();
-    const welcomeEl = document.getElementById('welcome-student');
-    if (welcomeEl && info.name) {
-        welcomeEl.textContent = 'مرحبًا: ' + info.name + ' (' + roleLabel(info.role) + ')';
-    }
-    const adminTabBtn = document.getElementById('tab-admin-btn');
-    if (adminTabBtn) {
-        adminTabBtn.style.display = (info.role === 'manager') ? 'inline-flex' : 'none';
-    }
+    if (!approved) { err.textContent = 'البيانات غير مطابقة أو غير معتمدة.'; err.style.display = 'block'; return; }
+    CURRENT_USER = { name: approved.full_name_4, nid: p, role: approved.role || 'student' };
+    applyWatermark(CURRENT_USER);
+    document.getElementById('welcome-student').textContent = 'مرحبًا: ' + CURRENT_USER.name + ' (' + roleLabel(CURRENT_USER.role) + ')';
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('portal').style.display = 'block';
     loadData();
-}
+});
 
 async function logout() {
-    CURRENT_USER = null;
-    try {
-        sessionStorage.removeItem('ibnsina_trainee_session');
-        sessionStorage.removeItem('ibnsina_student_name');
-        sessionStorage.removeItem('ibnsina_student_nid');
-        sessionStorage.removeItem('ibnsina_user_role');
-        localStorage.removeItem('ibnsina_trainee_session');
-        localStorage.removeItem('ibnsina_student_name');
-        localStorage.removeItem('ibnsina_student_nid');
-        localStorage.removeItem('ibnsina_user_role');
-    } catch (_) {}
     if (isCloud && sbClient) await sbClient.auth.signOut();
     location.reload();
 }
 
 async function loadData() {
     if (isCloud && sbClient) {
-        let docRes = await sbClient.from('doctors').select('*').eq('is_visible', true).order('display_order');
-        if (docRes.error) docRes = await sbClient.from('doctors').select('*');
-        let subRes = await sbClient.from('subjects').select('*').eq('is_visible', true).order('display_order');
-        if (subRes.error) subRes = await sbClient.from('subjects').select('*');
-        let conRes = await sbClient.from('contents').select('*').eq('is_published', true).order('created_at', { ascending: false });
-        if (conRes.error) conRes = await sbClient.from('contents').select('*');
-        let annRes = await sbClient.from('announcements').select('*').eq('is_published', true).order('created_at', { ascending: false });
-        if (annRes.error) annRes = await sbClient.from('announcements').select('*');
-        DB.doctors = docRes.data || [];
-        DB.subjects = subRes.data || [];
-        DB.contents = conRes.data || [];
-        DB.announcements = annRes.data || [];
+        const [d, s, c, a, r] = await Promise.all([
+            sbClient.from('doctors').select('*').eq('is_visible', true).order('display_order'),
+            sbClient.from('subjects').select('*').eq('is_visible', true).order('display_order'),
+            sbClient.from('contents').select('*').eq('is_published', true).order('created_at', { ascending: false }),
+            sbClient.from('announcements').select('*').eq('is_published', true).order('created_at', { ascending: false }),
+            sbClient.from('admission_results').select('*').eq('is_published', true).order('created_at', { ascending: false })
+        ]);
+        DB = { doctors: d.data||[], subjects: s.data||[], contents: c.data||[], announcements: a.data||[] };
+        RESULTS_PUBLIC = r.data || [];
     } else if (store && store.readLocal) {
         const raw = store.readLocal();
-        DB.doctors = (raw.doctors || []).filter(function(d) { return d.is_visible !== false; });
-        DB.subjects = (raw.subjects || []).filter(function(s) { return s.is_visible !== false; });
-        DB.contents = (raw.contents || []).filter(function(c) { return c.is_published !== false; });
-        DB.announcements = (raw.announcements || []).filter(function(a) { return a.is_published !== false; });
+        DB.doctors = (raw.doctors || []).filter(d => d.is_visible !== false);
+        DB.subjects = (raw.subjects || []).filter(s => s.is_visible !== false);
+        DB.contents = (raw.contents || []).filter(c => c.is_published !== false);
+        DB.announcements = (raw.announcements || []).filter(a => a.is_published !== false);
+        RESULTS_PUBLIC = (raw.admission_results || []).filter(x => x.is_published);
     }
     renderPortal();
-    await loadResultsPublic();
-    await loadAdminMembers();
+    renderResults();
 }
 
 function renderDocCard(d) {
-    const initials = (d.name || 'د').split(' ').slice(0, 2).map(function(w) { return w[0]; }).join('');
-    const avatar = d.photo_url
-        ? '<img class="doc-avatar" src="' + esc(d.photo_url) + '" alt="' + esc(d.name) + '">'
-        : '<div class="doc-avatar">' + esc(initials) + '</div>';
-    return '<div class="doc-card">' + avatar +
-        '<h3>' + esc(d.name) + '</h3>' +
-        '<div class="muted">' + esc(d.title) + '</div>' +
-        '<span class="pill">' + esc(d.specialty) + '</span>' +
-        '<p style="font-size:13px;margin:8px 0 10px;color:#475569;">' + (d.bio ? esc(d.bio) : '—') + '</p>' +
-        '<button type="button" class="btn btn-outline btn-sm" onclick="openDoctorWorkspace(\'' + esc(d.id) + '\')">عرض ملفاته ومحاضراته</button></div>';
+    return `<div class="doc-card"><div class="doc-avatar">${esc((d.name||'د')[0])}</div><h3>${esc(d.name)}</h3><div class="muted">${esc(d.title)}</div><span class="pill">${esc(d.specialty)}</span><br><button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="openDoctorWorkspace('${esc(d.id)}')">عرض ملفاته</button></div>`;
 }
 
 function renderContentCard(c) {
-    const sub = DB.subjects.find(function(s) { return s.id === c.subject_id; });
-    const doc = DB.doctors.find(function(d) { return d.id === c.doctor_id; });
-    const dateStr = c.created_at ? new Date(c.created_at).toLocaleDateString('ar-EG') : '';
-    let media = '';
+    const sub = DB.subjects.find(s => s.id === c.subject_id);
+    const doc = DB.doctors.find(d => d.id === c.doctor_id);
     const src = c.file_url || c.external_url;
+    let media = '';
     if (c.content_type === 'video' && c.file_url) {
-        media += '<video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata" src="' + esc(c.file_url) + '"></video>';
+        media = `<video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" preload="metadata" src="${esc(c.file_url)}"></video>`;
+    } else if (src) {
+        const label = c.file_name || c.title || 'الملف';
+        media = `<p style="margin-top:10px;"><button type="button" class="btn btn-outline btn-sm" onclick="openProtectedPdf('${encodeURIComponent(label)}','${encodeURIComponent(src)}')">عرض داخل المنصة (${esc(label)})</button></p>`;
     }
-    if (src && c.content_type !== 'video') {
-        const label = c.file_name || c.title || 'المحتوى';
-        media += '<p style="margin-top:10px;"><button type="button" class="btn btn-outline btn-sm" onclick="openProtectedPdf(\'' + encodeURIComponent(label) + '\',\'' + encodeURIComponent(src) + '\')">عرض داخل المنصة (' + esc(label) + ')</button></p>';
-    }
-    return '<div class="item-card">' +
-        '<h3>' + esc(c.title) + '</h3>' +
-        '<span class="pill">' + esc(sub ? sub.name : 'عام') + '</span> ' +
-        '<span class="pill">' + esc(doc ? doc.name : 'إدارة المركز') + '</span>' +
-        (dateStr ? '<span class="muted" style="margin-right:6px;">' + dateStr + '</span>' : '') +
-        (c.description ? '<p style="margin:8px 0 0;font-size:14px;">' + esc(c.description) + '</p>' : '') +
-        media + '</div>';
+    return `<div class="item-card"><h3>${esc(c.title)}</h3><span class="pill">${esc(sub?sub.name:'عام')}</span> <span class="pill">${esc(doc?doc.name:'إدارة المركز')}</span>${media}</div>`;
 }
 
 function renderPortal() {
-    document.getElementById('f-subject').innerHTML = '<option value="">كل المواد الدراسية</option>' +
-        DB.subjects.map(function(s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join('');
-    document.getElementById('f-doctor').innerHTML = '<option value="">كل الدكاترة والمحاضرين</option>' +
-        DB.doctors.map(function(d) { return '<option value="' + esc(d.id) + '">' + esc(d.name) + '</option>'; }).join('');
-
-    document.getElementById('mgmt-grid').innerHTML = DB.doctors.filter(function(d) { return d.is_management; }).map(renderDocCard).join('') || '<p class="muted">لا توجد بيانات.</p>';
-    document.getElementById('faculty-grid').innerHTML = DB.doctors.filter(function(d) { return !d.is_management; }).map(renderDocCard).join('') || '<p class="muted">لا توجد بيانات.</p>';
-
-    document.getElementById('subjects-grid').innerHTML = DB.subjects.map(function(s) {
-        const doc = DB.doctors.find(function(d) { return d.id === s.doctor_id; });
-        return '<div class="doc-card"><h3>' + esc(s.name) + '</h3><span class="pill">' + esc(s.course_level) + '</span><p class="muted" style="margin-top:8px;">الدكتور المسؤول: ' + esc(doc ? doc.name : '—') + '</p></div>';
-    }).join('') || '<p class="muted">لا توجد مواد مسجلة.</p>';
-
-    document.getElementById('ann-list').innerHTML = DB.announcements.map(function(a) {
-        return '<div class="item-card"><h3>' + esc(a.title) + '</h3><p style="margin:4px 0 0;font-size:14px;">' + esc(a.body) + '</p></div>';
-    }).join('') || '<p class="muted">لا توجد إعلانات حاليًا.</p>';
-
+    document.getElementById('f-subject').innerHTML = '<option value="">كل المواد الدراسية</option>' + DB.subjects.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+    document.getElementById('f-doctor').innerHTML = '<option value="">كل الدكاترة والمحاضرين</option>' + DB.doctors.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
+    document.getElementById('mgmt-grid').innerHTML = DB.doctors.filter(d => d.is_management).map(renderDocCard).join('') || 'لا يوجد';
+    document.getElementById('faculty-grid').innerHTML = DB.doctors.filter(d => !d.is_management).map(renderDocCard).join('') || 'لا يوجد';
+    document.getElementById('subjects-grid').innerHTML = DB.subjects.map(s => `<div class="doc-card"><h3>${esc(s.name)}</h3><span class="pill">${esc(s.course_level)}</span></div>`).join('') || 'لا يوجد';
+    document.getElementById('ann-list').innerHTML = DB.announcements.map(a => `<div class="item-card"><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p></div>`).join('') || 'لا يوجد';
     renderContents();
     renderDoctorWorkspace();
 }
@@ -973,377 +471,54 @@ function renderPortal() {
 function renderContents() {
     const sf = document.getElementById('f-subject').value;
     const df = document.getElementById('f-doctor').value;
-    const filtered = DB.contents.filter(function(c) { return (!sf || c.subject_id === sf) && (!df || c.doctor_id === df); });
-
-    document.getElementById('home-latest').innerHTML = filtered.slice(0, 10).map(renderContentCard).join('') || '<p class="muted">لا يوجد محتوى منشور حتى الآن.</p>';
-    document.getElementById('videos-list').innerHTML = DB.contents.filter(function(c) { return c.content_type === 'video'; }).map(renderContentCard).join('') || '<p class="muted">لا توجد محاضرات مصورة منشورة.</p>';
-    document.getElementById('pdfs-list').innerHTML = DB.contents.filter(function(c) { return c.content_type === 'pdf'; }).map(renderContentCard).join('') || '<p class="muted">لا توجد ملفات PDF منشورة.</p>';
-    document.getElementById('handouts-list').innerHTML = DB.contents.filter(function(c) { return c.content_type === 'handout'; }).map(renderContentCard).join('') || '<p class="muted">لا توجد ملازم أو مذكرات منشورة.</p>';
-    document.getElementById('reviews-list').innerHTML = DB.contents.filter(function(c) { return c.content_type === 'review'; }).map(renderContentCard).join('') || '<p class="muted">لا توجد مراجعات نهائية منشورة.</p>';
+    const list = DB.contents.filter(c => (!sf || c.subject_id === sf) && (!df || c.doctor_id === df));
+    document.getElementById('home-latest').innerHTML = list.slice(0, 10).map(renderContentCard).join('') || 'لا يوجد';
+    document.getElementById('videos-list').innerHTML = DB.contents.filter(c => c.content_type === 'video').map(renderContentCard).join('') || 'لا يوجد';
+    document.getElementById('pdfs-list').innerHTML = DB.contents.filter(c => c.content_type === 'pdf').map(renderContentCard).join('') || 'لا يوجد';
+    document.getElementById('handouts-list').innerHTML = DB.contents.filter(c => c.content_type === 'handout').map(renderContentCard).join('') || 'لا يوجد';
+    document.getElementById('reviews-list').innerHTML = DB.contents.filter(c => c.content_type === 'review').map(renderContentCard).join('') || 'لا يوجد';
 }
 
-/* مسح أي جلسات قديمة محفوظة عند فتح الصفحة وإجبار الجميع على تسجيل الدخول كل مرة */
-(function enforceFreshLogin() {
-    CURRENT_USER = null;
-    try {
-        sessionStorage.removeItem('ibnsina_trainee_session');
-        sessionStorage.removeItem('ibnsina_student_name');
-        sessionStorage.removeItem('ibnsina_student_nid');
-        sessionStorage.removeItem('ibnsina_user_role');
-        localStorage.removeItem('ibnsina_trainee_session');
-        localStorage.removeItem('ibnsina_student_name');
-        localStorage.removeItem('ibnsina_student_nid');
-        localStorage.removeItem('ibnsina_user_role');
-    } catch (_) {}
-    document.getElementById('login-screen').style.display = 'flex';
-    document.getElementById('portal').style.display = 'none';
-})();
-
-async function loadResultsPublic() {
-    if (isCloud && sbClient) {
-        const res = await sbClient.from('admission_results').select('*').eq('is_published', true).order('created_at', { ascending: false });
-        RESULTS_PUBLIC = res.data || [];
-    } else if (store && store.readLocal) {
-        RESULTS_PUBLIC = (store.readLocal().admission_results || []).filter(function(x) { return x.is_published; });
-    }
-    renderResults();
+function openDoctorWorkspace(docId) {
+    SELECTED_DOCTOR_ID = docId;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.t === 't-by-doctor'));
+    document.querySelectorAll('.sec').forEach(s => s.classList.toggle('active', s.id === 't-by-doctor'));
+    renderDoctorWorkspace();
+}
+function selectDoctorView(docId) { SELECTED_DOCTOR_ID = docId; renderDoctorWorkspace(); }
+function renderDoctorWorkspace() {
+    const docs = DB.doctors || [];
+    if (!SELECTED_DOCTOR_ID && docs.length) SELECTED_DOCTOR_ID = docs[0].id;
+    document.getElementById('doc-picker').innerHTML = docs.map(d => `<button type="button" class="doc-chip ${d.id===SELECTED_DOCTOR_ID?'active':''}" onclick="openDoctorWorkspace('${esc(d.id)}')">${esc(d.name)}</button>`).join('');
+    document.getElementById('doc-view-select').innerHTML = docs.map(d => `<option value="${esc(d.id)}" ${d.id===SELECTED_DOCTOR_ID?'selected':''}>${esc(d.name)}</option>`).join('');
+    const tf = document.getElementById('doc-type-filter').value;
+    const items = DB.contents.filter(c => c.doctor_id === SELECTED_DOCTOR_ID && (!tf || c.content_type === tf));
+    document.getElementById('doc-workspace').innerHTML = items.map(renderContentCard).join('') || '<p class="muted">لا يوجد محتوى.</p>';
 }
 
 function renderResults() {
-    const qEl = document.getElementById('res-search');
-    const q = (qEl ? qEl.value : '').trim();
-    const list = RESULTS_PUBLIC.filter(function(x) { return !q || x.trainee_name.indexOf(q) !== -1; });
-    document.getElementById('results-public-list').innerHTML = list.map(function(x) {
-        return '<div class="item-card">' +
-            '<h3>' + esc(x.trainee_name) + ' <span class="pill">' + esc(x.status) + '</span></h3>' +
-            '<span class="muted">العام الدراسي: ' + esc(x.academic_year) + ' — ' + esc(x.cohort) + '</span>' +
-            (x.pdf_url ? '<p style="margin-top:8px;"><button type="button" class="btn btn-outline btn-sm" onclick="openProtectedPdf(\'' + encodeURIComponent('نتيجة ' + x.trainee_name) + '\',\'' + encodeURIComponent(x.pdf_url) + '\')">عرض كشف النتيجة داخل المنصة</button></p>' : '') +
-            '</div>';
-    }).join('') || '<p class="muted">لا توجد نتائج قبول منشورة مطابقة للبحث.</p>';
+    const q = (document.getElementById('res-search').value || '').trim();
+    const list = RESULTS_PUBLIC.filter(x => !q || x.trainee_name.includes(q));
+    document.getElementById('results-public-list').innerHTML = list.map(x => `<div class="item-card"><h3>${esc(x.trainee_name)} <span class="pill">${esc(x.status)}</span></h3>${x.pdf_url?`<button type="button" class="btn btn-outline btn-sm" onclick="openProtectedPdf('${encodeURIComponent(x.trainee_name)}','${encodeURIComponent(x.pdf_url)}')">عرض النتيجة</button>`:''}</div>`).join('') || 'لا يوجد';
 }
 
-async function submitRegistration(name, nid, formEl, msgEl) {
-    if (name.split(/\s+/).length < 4) {
-        msgEl.style.color = '#b42318';
-        msgEl.textContent = 'يرجى إدخال الاسم الرباعي كاملًا.';
-        return;
-    }
-    if (!/^[0-9]{14}$/.test(nid)) {
-        msgEl.style.color = '#b42318';
-        msgEl.textContent = 'يجب أن يتكون الرقم القومي من 14 رقمًا صحيحًا.';
-        return;
-    }
-    try {
-        if (isCloud && sbClient) {
-            /* التسجيل العام يثبت الصفة كمتدرب فقط قيد المراجعة */
-            const res = await sbClient.from('registration_requests').insert([{ full_name_4: name, national_id: nid, role: 'student', status: 'pending' }]);
-            if (res.error) throw res.error;
-        } else if (store && store.readLocal && store.writeLocal) {
-            const loc = store.readLocal();
-            if ((loc.registration_requests || []).some(function(r) { return r.national_id === nid; })) {
-                throw new Error('هذا الرقم القومي مسجل بالفعل في طلبات التسجيل.');
-            }
-            loc.registration_requests.unshift({ id: 'reg-' + Date.now(), full_name_4: name, national_id: nid, role: 'student', status: 'pending', created_at: new Date().toISOString() });
-            store.writeLocal(loc);
-        }
-        formEl.reset();
-        msgEl.style.color = '#1e7e34';
-        msgEl.textContent = 'تم إرسال طلب التسجيل بنجاح وهو الآن قيد مراجعة الإدارة.';
-    } catch (ex) {
-        msgEl.style.color = '#b42318';
-        msgEl.textContent = (ex && ex.message) || 'تعذر إرسال الطلب.';
-    }
-}
-
-document.getElementById('reg-form').addEventListener('submit', async function(e) {
+document.getElementById('reg-form').addEventListener('submit', async e => {
     e.preventDefault();
-    await submitRegistration(
-        document.getElementById('reg-name').value.trim(),
-        document.getElementById('reg-nid').value.trim(),
-        document.getElementById('reg-form'),
-        document.getElementById('reg-msg')
-    );
+    const payload = { full_name_4: document.getElementById('reg-name').value.trim(), national_id: document.getElementById('reg-nid').value.trim(), role: 'student', status: 'pending' };
+    if (isCloud && sbClient) await sbClient.from('registration_requests').insert([payload]);
+    document.getElementById('reg-msg').textContent = 'تم إرسال الطلب للمراجعة.';
+    e.target.reset();
 });
-
-document.getElementById('login-reg-form').addEventListener('submit', async function(e) {
+document.getElementById('login-reg-form').addEventListener('submit', async e => {
     e.preventDefault();
-    await submitRegistration(
-        document.getElementById('lreg-name').value.trim(),
-        document.getElementById('lreg-nid').value.trim(),
-        document.getElementById('login-reg-form'),
-        document.getElementById('lreg-msg')
-    );
+    const payload = { full_name_4: document.getElementById('lreg-name').value.trim(), national_id: document.getElementById('lreg-nid').value.trim(), role: 'student', status: 'pending' };
+    if (isCloud && sbClient) await sbClient.from('registration_requests').insert([payload]);
+    document.getElementById('lreg-msg').textContent = 'تم إرسال الطلب للمراجعة.';
+    e.target.reset();
 });
-
-
-function openDoctorWorkspace(docId) {
-    SELECTED_DOCTOR_ID = docId || '__general__';
-    document.querySelectorAll('.tab-btn').forEach(function(b) {
-        b.classList.toggle('active', b.dataset.t === 't-by-doctor');
-    });
-    document.querySelectorAll('.sec').forEach(function(s) {
-        s.classList.toggle('active', s.id === 't-by-doctor');
-    });
-    renderDoctorWorkspace();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function selectDoctorView(docId) {
-    SELECTED_DOCTOR_ID = docId || '';
-    renderDoctorWorkspace();
-}
-
-function renderDoctorWorkspace() {
-    const pickerEl = document.getElementById('doc-picker');
-    const selectEl = document.getElementById('doc-view-select');
-    const bannerEl = document.getElementById('doc-profile-banner');
-    const workEl = document.getElementById('doc-workspace');
-    if (!pickerEl || !selectEl || !bannerEl || !workEl) return;
-
-    const docs = DB.doctors || [];
-    const hasUnlinked = (DB.contents || []).some(function(c) {
-        return !c.doctor_id || !docs.some(function(d) { return d.id === c.doctor_id; });
-    });
-
-    if (!SELECTED_DOCTOR_ID) {
-        if (docs.length) SELECTED_DOCTOR_ID = docs[0].id;
-        else if (hasUnlinked) SELECTED_DOCTOR_ID = '__general__';
-    }
-
-    const options = docs.map(function(d) {
-        return { id: d.id, name: d.name || 'دكتور', title: d.title || '', specialty: d.specialty || '', doc: d };
-    });
-    if (hasUnlinked || !options.length) {
-        options.push({ id: '__general__', name: 'إدارة المركز / عام', title: 'محتوى غير مرتبط بدكتور', specialty: 'عام', doc: null });
-    }
-
-    pickerEl.innerHTML = options.map(function(o) {
-        const active = o.id === SELECTED_DOCTOR_ID ? ' active' : '';
-        return '<button type="button" class="doc-chip' + active + '" onclick="openDoctorWorkspace(\'' + esc(o.id) + '\')">' + esc(o.name) + '</button>';
-    }).join('');
-
-    selectEl.innerHTML = options.map(function(o) {
-        const sel = o.id === SELECTED_DOCTOR_ID ? ' selected' : '';
-        return '<option value="' + esc(o.id) + '"' + sel + '>' + esc(o.name) + '</option>';
-    }).join('');
-
-    const currentOpt = options.find(function(o) { return o.id === SELECTED_DOCTOR_ID; }) || options[0];
-    if (!currentOpt) {
-        bannerEl.innerHTML = '';
-        workEl.innerHTML = '<p class="muted">لا يوجد دكاترة أو محتوى متاح حاليًا.</p>';
-        return;
-    }
-
-    const docItems = (DB.contents || []).filter(function(c) {
-        if (currentOpt.id === '__general__') {
-            return !c.doctor_id || !docs.some(function(d) { return d.id === c.doctor_id; });
-        }
-        return c.doctor_id === currentOpt.id;
-    });
-
-    const vCount = docItems.filter(function(c) { return c.content_type === 'video'; }).length;
-    const pCount = docItems.filter(function(c) { return c.content_type === 'pdf'; }).length;
-    const hCount = docItems.filter(function(c) { return c.content_type === 'handout'; }).length;
-    const rCount = docItems.filter(function(c) { return c.content_type === 'review'; }).length;
-
-    bannerEl.innerHTML =
-        '<div>' +
-            '<h3 style="margin:0 0 4px;color:var(--navy-dark);">' + esc(currentOpt.name) + '</h3>' +
-            '<div class="muted">' + esc(currentOpt.title) + (currentOpt.specialty ? ' — ' + esc(currentOpt.specialty) : '') + '</div>' +
-        '</div>' +
-        '<div class="doc-stats">' +
-            '<span class="pill">فيديوهات: ' + vCount + '</span>' +
-            '<span class="pill">PDF: ' + pCount + '</span>' +
-            '<span class="pill">ملازم: ' + hCount + '</span>' +
-            '<span class="pill">مراجعات: ' + rCount + '</span>' +
-        '</div>';
-
-    const typeFilter = (document.getElementById('doc-type-filter') || {}).value || '';
-    const filtered = typeFilter ? docItems.filter(function(c) { return c.content_type === typeFilter; }) : docItems;
-
-    const groups = [
-        { key: 'video', label: 'المحاضرات المصورة', empty: 'لا توجد محاضرات مصورة لهذا الدكتور.' },
-        { key: 'pdf', label: 'ملفات PDF', empty: 'لا توجد ملفات PDF لهذا الدكتور.' },
-        { key: 'handout', label: 'الملازم والمذكرات', empty: 'لا توجد ملازم لهذا الدكتور.' },
-        { key: 'review', label: 'المراجعات النهائية', empty: 'لا توجد مراجعات نهائية لهذا الدكتور.' }
-    ];
-
-    const visibleGroups = typeFilter ? groups.filter(function(g) { return g.key === typeFilter; }) : groups;
-    workEl.innerHTML = visibleGroups.map(function(g) {
-        const items = filtered.filter(function(c) { return c.content_type === g.key; });
-        const body = items.length ? items.map(renderContentCard).join('') : '<p class="muted">' + g.empty + '</p>';
-        return '<h3 class="group-title">' + g.label + ' (' + items.length + ')</h3>' + body;
-    }).join('');
-}
-
-/* ================= إدارة الأعضاء (مدير المركز فقط) ================= */
-document.getElementById('admin-add-form').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const info = getStudentSessionInfo();
-    if (info.role !== 'manager') return;
-    const name = document.getElementById('add-name').value.trim();
-    const nid = document.getElementById('add-nid').value.trim();
-    const role = document.getElementById('add-role').value;
-    const msg = document.getElementById('add-msg');
-
-    if (name.split(/\s+/).length < 4) {
-        msg.style.color = '#b42318';
-        msg.textContent = 'يرجى إدخال الاسم الرباعي كاملًا كما في البطاقة.';
-        return;
-    }
-    if (!/^[0-9]{14}$/.test(nid)) {
-        msg.style.color = '#b42318';
-        msg.textContent = 'يجب أن يتكون الرقم القومي من 14 رقمًا صحيحًا.';
-        return;
-    }
-
-    try {
-        if (isCloud && sbClient) {
-            const res = await sbClient
-                .from('registration_requests')
-                .insert([{ full_name_4: name, national_id: nid, role: role, status: 'approved' }]);
-            if (res.error) throw res.error;
-        } else if (store && store.readLocal && store.writeLocal) {
-            const loc = store.readLocal();
-            loc.registration_requests = loc.registration_requests || [];
-            if (loc.registration_requests.some(function(r) { return r.national_id === nid; })) {
-                throw new Error('هذا الرقم القومي مسجل بالفعل.');
-            }
-            loc.registration_requests.unshift({
-                id: 'reg-' + Date.now(),
-                full_name_4: name,
-                national_id: nid,
-                role: role,
-                status: 'approved',
-                created_at: new Date().toISOString()
-            });
-            store.writeLocal(loc);
-        }
-        document.getElementById('admin-add-form').reset();
-        msg.style.color = '#1e7e34';
-        msg.textContent = 'تمت إضافة وتفعيل «' + name + '» (' + roleLabel(role) + ') بنجاح ويمكنه الدخول الآن.';
-        await loadAdminMembers();
-    } catch (ex) {
-        msg.style.color = '#b42318';
-        msg.textContent = (ex && ex.message) || 'تعذر إضافة العضو.';
-    }
-});
-
-async function loadAdminMembers() {
-    const info = getStudentSessionInfo();
-    if (info.role !== 'manager') return;
-    if (isCloud && sbClient) {
-        const res = await sbClient
-            .from('registration_requests')
-            .select('*')
-            .order('created_at', { ascending: false });
-        ADMIN_MEMBERS = res.data || [];
-    } else if (store && store.readLocal) {
-        ADMIN_MEMBERS = store.readLocal().registration_requests || [];
-    }
-    renderAdminMembers();
-}
-
-function renderAdminMembers() {
-    const container = document.getElementById('admin-members-list');
-    if (!container) return;
-    const info = getStudentSessionInfo();
-    const isManager = info.role === 'manager';
-    const q = ((document.getElementById('admin-search') || {}).value || '').trim();
-    const rf = (document.getElementById('admin-role-filter') || {}).value || '';
-    const list = ADMIN_MEMBERS.filter(function(m) {
-        const matchQ = !q || (m.full_name_4 || '').indexOf(q) !== -1 || (m.national_id || '').indexOf(q) !== -1;
-        const mRole = m.role || 'student';
-        const matchR = !rf || mRole === rf;
-        return matchQ && matchR;
-    });
-    if (!list.length) {
-        container.innerHTML = '<p class="muted">لا يوجد أعضاء مطابقون للبحث.</p>';
-        return;
-    }
-    container.innerHTML = list.map(function(m) {
-        const mRole = m.role || 'student';
-        const statusLabel = m.status === 'approved' ? 'معتمد' : 'قيد المراجعة';
-        const statusStyle = m.status === 'approved' ? 'background:#e6f4ea;color:#1e7e34;' : 'background:#fef3c7;color:#92400e;';
-        const actionApprove = (isManager && m.status !== 'approved')
-            ? '<button type="button" class="btn btn-sm" style="background:#1e7e34;" data-nid="' + esc(m.national_id) + '" onclick="approveMember(this.dataset.nid)">اعتماد</button>'
-            : '';
-        const roleSelect = isManager
-            ? '<select style="width:auto;padding:3px 8px;font-size:12px;display:inline-block;margin-right:4px;" data-nid="' + esc(m.national_id) + '" onchange="changeMemberRole(this.dataset.nid, this.value)">' +
-                '<option value="student"' + (mRole === 'student' ? ' selected' : '') + '>متدرب</option>' +
-                '<option value="doctor"' + (mRole === 'doctor' ? ' selected' : '') + '>دكتور</option>' +
-                '<option value="manager"' + (mRole === 'manager' ? ' selected' : '') + '>مدير</option>' +
-              '</select>'
-            : '';
-        return '<div class="item-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
-            '<div>' +
-                '<h3 style="margin:0 0 4px;">' + esc(m.full_name_4) + '</h3>' +
-                '<span class="muted">الرقم القومي: ' + esc(m.national_id) + '</span> ' +
-                '<span class="pill">' + esc(roleLabel(mRole)) + '</span> ' +
-                '<span class="pill" style="' + statusStyle + '">' + statusLabel + '</span> ' +
-                roleSelect +
-            '</div>' +
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-                actionApprove +
-                (isManager ? '<button type="button" class="btn btn-sm" style="background:#b91c1c;" data-nid="' + esc(m.national_id) + '" data-name="' + esc(m.full_name_4) + '" onclick="deleteMember(this.dataset.nid, this.dataset.name)">حذف فوري</button>' : '') +
-            '</div>' +
-        '</div>';
-    }).join('');
-}
-
-async function approveMember(nid) {
-    if (getStudentSessionInfo().role !== 'manager') return;
-    if (isCloud && sbClient) {
-        const res = await sbClient
-            .from('registration_requests')
-            .update({ status: 'approved' })
-            .eq('national_id', nid);
-        if (res.error) { alert(res.error.message || 'تعذر الاعتماد'); return; }
-    } else if (store && store.readLocal && store.writeLocal) {
-        const loc = store.readLocal();
-        const item = (loc.registration_requests || []).find(function(r) { return r.national_id === nid; });
-        if (item) item.status = 'approved';
-        store.writeLocal(loc);
-    }
-    await loadAdminMembers();
-}
-
-async function deleteMember(nid, name) {
-    if (getStudentSessionInfo().role !== 'manager') return;
-    if (!confirm('هل أنت متأكد من حذف «' + name + '» نهائيًا من المنصة؟ لن يتمكن من الدخول بعدها.')) return;
-    if (isCloud && sbClient) {
-        const res = await sbClient
-            .from('registration_requests')
-            .delete()
-            .eq('national_id', nid);
-        if (res.error) { alert(res.error.message || 'تعذر الحذف'); return; }
-    } else if (store && store.readLocal && store.writeLocal) {
-        const loc = store.readLocal();
-        loc.registration_requests = (loc.registration_requests || []).filter(function(r) { return r.national_id !== nid; });
-        store.writeLocal(loc);
-    }
-    await loadAdminMembers();
-}
-
-async function changeMemberRole(nid, newRole) {
-    if (getStudentSessionInfo().role !== 'manager') return;
-    if (isCloud && sbClient) {
-        const res = await sbClient
-            .from('registration_requests')
-            .update({ role: newRole })
-            .eq('national_id', nid);
-        if (res.error) { alert(res.error.message || 'تعذر تغيير الصفة'); return; }
-    } else if (store && store.readLocal && store.writeLocal) {
-        const loc = store.readLocal();
-        const item = (loc.registration_requests || []).find(function(r) { return r.national_id === nid; });
-        if (item) item.role = newRole;
-        store.writeLocal(loc);
-    }
-    await loadAdminMembers();
-}
-
 </script>
 </body>
 </html>
+
 
 
