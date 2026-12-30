@@ -298,6 +298,56 @@ video {
         display: none !important;
     }
 }
+
+.doc-picker {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+}
+.doc-chip {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.doc-chip.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+}
+.doc-profile-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+.doc-stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.group-title {
+    margin: 18px 0 10px;
+    font-size: 16px;
+    color: var(--navy-dark);
+    border-right: 4px solid var(--gold);
+    padding-right: 10px;
+}
+
 </style>
 </head>
 <body>
@@ -358,6 +408,7 @@ video {
             <button class="tab-btn" data-t="t-about">نبذة عن المركز</button>
             <button class="tab-btn" data-t="t-mgmt">إدارة المركز</button>
             <button class="tab-btn" data-t="t-faculty">هيئة التدريس والدكاترة</button>
+            <button class="tab-btn" data-t="t-by-doctor">محتوى الدكاترة</button>
             <button class="tab-btn" data-t="t-subjects">المواد الدراسية</button>
             <button class="tab-btn" data-t="t-videos">المحاضرات المصورة</button>
             <button class="tab-btn" data-t="t-pdfs">مكتبة ملفات PDF</button>
@@ -390,6 +441,25 @@ video {
         <div id="t-about" class="sec"><div class="card"><h2>نبذة عن المركز</h2><p>مركز بن سينا ثقة للتدريب المهني يقدم برامج تدريبية وتعليمية متكاملة بإشراف نخبة من الدكاترة والمحاضرين المتخصصين وهو أول مركز تدريب معتمد بمحافظة البحيرة برخصة رقم (٤٥) من وزارة العمل المصرية</p></div></div>
         <div id="t-mgmt" class="sec"><div class="card"><h2>إدارة المركز</h2><div id="mgmt-grid" class="grid"></div></div></div>
         <div id="t-faculty" class="sec"><div class="card"><h2>هيئة التدريس — الدكاترة والمحاضرون</h2><div id="faculty-grid" class="grid"></div></div></div>
+        <div id="t-by-doctor" class="sec">
+            <div class="card">
+                <h2>عرض مخصص لكل دكتور</h2>
+                <p class="muted">اختر الدكتور لعرض محاضراته المصورة، ملفات PDF، الملازم، والمراجعات النهائية بشكل مستقل ومنظم.</p>
+                <div id="doc-picker" class="doc-picker"></div>
+                <div class="filters">
+                    <select id="doc-view-select" onchange="selectDoctorView(this.value)"><option value="">اختر الدكتور...</option></select>
+                    <select id="doc-type-filter" onchange="renderDoctorWorkspace()">
+                        <option value="">كل أنواع المحتوى</option>
+                        <option value="video">المحاضرات المصورة</option>
+                        <option value="pdf">ملفات PDF</option>
+                        <option value="handout">الملازم والمذكرات</option>
+                        <option value="review">المراجعات النهائية</option>
+                    </select>
+                </div>
+                <div id="doc-profile-banner"></div>
+                <div id="doc-workspace"></div>
+            </div>
+        </div>
         <div id="t-subjects" class="sec"><div class="card"><h2>المواد الدراسية</h2><div id="subjects-grid" class="grid"></div></div></div>
         <div id="t-videos" class="sec"><div class="card"><h2>المحاضرات المصورة</h2><div id="videos-list"></div></div></div>
         <div id="t-pdfs" class="sec"><div class="card"><h2>مكتبة ملفات PDF</h2><div id="pdfs-list"></div></div></div>
@@ -498,6 +568,7 @@ const { isCloud, sbClient } = store ? store.init() : { isCloud: false, sbClient:
 let DB = { doctors: [], subjects: [], contents: [], announcements: [] };
 let RESULTS_PUBLIC = [];
 let ADMIN_MEMBERS = [];
+let SELECTED_DOCTOR_ID = '';
 /* متغير جلسة مؤقت في الذاكرة فقط — يختفي عند أي تحديث أو إعادة فتح للصفحة */
 let CURRENT_USER = null;
 
@@ -818,16 +889,18 @@ async function logout() {
 
 async function loadData() {
     if (isCloud && sbClient) {
-        const results = await Promise.all([
-            sbClient.from('doctors').select('*').eq('is_visible', true).order('display_order'),
-            sbClient.from('subjects').select('*').eq('is_visible', true).order('display_order'),
-            sbClient.from('contents').select('*').eq('is_published', true).order('created_at', { ascending: false }),
-            sbClient.from('announcements').select('*').eq('is_published', true).order('created_at', { ascending: false })
-        ]);
-        DB.doctors = results[0].data || [];
-        DB.subjects = results[1].data || [];
-        DB.contents = results[2].data || [];
-        DB.announcements = results[3].data || [];
+        let docRes = await sbClient.from('doctors').select('*').eq('is_visible', true).order('display_order');
+        if (docRes.error) docRes = await sbClient.from('doctors').select('*');
+        let subRes = await sbClient.from('subjects').select('*').eq('is_visible', true).order('display_order');
+        if (subRes.error) subRes = await sbClient.from('subjects').select('*');
+        let conRes = await sbClient.from('contents').select('*').eq('is_published', true).order('created_at', { ascending: false });
+        if (conRes.error) conRes = await sbClient.from('contents').select('*');
+        let annRes = await sbClient.from('announcements').select('*').eq('is_published', true).order('created_at', { ascending: false });
+        if (annRes.error) annRes = await sbClient.from('announcements').select('*');
+        DB.doctors = docRes.data || [];
+        DB.subjects = subRes.data || [];
+        DB.contents = conRes.data || [];
+        DB.announcements = annRes.data || [];
     } else if (store && store.readLocal) {
         const raw = store.readLocal();
         DB.doctors = (raw.doctors || []).filter(function(d) { return d.is_visible !== false; });
@@ -849,7 +922,8 @@ function renderDocCard(d) {
         '<h3>' + esc(d.name) + '</h3>' +
         '<div class="muted">' + esc(d.title) + '</div>' +
         '<span class="pill">' + esc(d.specialty) + '</span>' +
-        '<p style="font-size:13px;margin:8px 0 0;color:#475569;">' + (d.bio ? esc(d.bio) : '—') + '</p></div>';
+        '<p style="font-size:13px;margin:8px 0 10px;color:#475569;">' + (d.bio ? esc(d.bio) : '—') + '</p>' +
+        '<button type="button" class="btn btn-outline btn-sm" onclick="openDoctorWorkspace(\'' + esc(d.id) + '\')">عرض ملفاته ومحاضراته</button></div>';
 }
 
 function renderContentCard(c) {
@@ -893,6 +967,7 @@ function renderPortal() {
     }).join('') || '<p class="muted">لا توجد إعلانات حاليًا.</p>';
 
     renderContents();
+    renderDoctorWorkspace();
 }
 
 function renderContents() {
@@ -999,6 +1074,107 @@ document.getElementById('login-reg-form').addEventListener('submit', async funct
         document.getElementById('lreg-msg')
     );
 });
+
+
+function openDoctorWorkspace(docId) {
+    SELECTED_DOCTOR_ID = docId || '__general__';
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+        b.classList.toggle('active', b.dataset.t === 't-by-doctor');
+    });
+    document.querySelectorAll('.sec').forEach(function(s) {
+        s.classList.toggle('active', s.id === 't-by-doctor');
+    });
+    renderDoctorWorkspace();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectDoctorView(docId) {
+    SELECTED_DOCTOR_ID = docId || '';
+    renderDoctorWorkspace();
+}
+
+function renderDoctorWorkspace() {
+    const pickerEl = document.getElementById('doc-picker');
+    const selectEl = document.getElementById('doc-view-select');
+    const bannerEl = document.getElementById('doc-profile-banner');
+    const workEl = document.getElementById('doc-workspace');
+    if (!pickerEl || !selectEl || !bannerEl || !workEl) return;
+
+    const docs = DB.doctors || [];
+    const hasUnlinked = (DB.contents || []).some(function(c) {
+        return !c.doctor_id || !docs.some(function(d) { return d.id === c.doctor_id; });
+    });
+
+    if (!SELECTED_DOCTOR_ID) {
+        if (docs.length) SELECTED_DOCTOR_ID = docs[0].id;
+        else if (hasUnlinked) SELECTED_DOCTOR_ID = '__general__';
+    }
+
+    const options = docs.map(function(d) {
+        return { id: d.id, name: d.name || 'دكتور', title: d.title || '', specialty: d.specialty || '', doc: d };
+    });
+    if (hasUnlinked || !options.length) {
+        options.push({ id: '__general__', name: 'إدارة المركز / عام', title: 'محتوى غير مرتبط بدكتور', specialty: 'عام', doc: null });
+    }
+
+    pickerEl.innerHTML = options.map(function(o) {
+        const active = o.id === SELECTED_DOCTOR_ID ? ' active' : '';
+        return '<button type="button" class="doc-chip' + active + '" onclick="openDoctorWorkspace(\'' + esc(o.id) + '\')">' + esc(o.name) + '</button>';
+    }).join('');
+
+    selectEl.innerHTML = options.map(function(o) {
+        const sel = o.id === SELECTED_DOCTOR_ID ? ' selected' : '';
+        return '<option value="' + esc(o.id) + '"' + sel + '>' + esc(o.name) + '</option>';
+    }).join('');
+
+    const currentOpt = options.find(function(o) { return o.id === SELECTED_DOCTOR_ID; }) || options[0];
+    if (!currentOpt) {
+        bannerEl.innerHTML = '';
+        workEl.innerHTML = '<p class="muted">لا يوجد دكاترة أو محتوى متاح حاليًا.</p>';
+        return;
+    }
+
+    const docItems = (DB.contents || []).filter(function(c) {
+        if (currentOpt.id === '__general__') {
+            return !c.doctor_id || !docs.some(function(d) { return d.id === c.doctor_id; });
+        }
+        return c.doctor_id === currentOpt.id;
+    });
+
+    const vCount = docItems.filter(function(c) { return c.content_type === 'video'; }).length;
+    const pCount = docItems.filter(function(c) { return c.content_type === 'pdf'; }).length;
+    const hCount = docItems.filter(function(c) { return c.content_type === 'handout'; }).length;
+    const rCount = docItems.filter(function(c) { return c.content_type === 'review'; }).length;
+
+    bannerEl.innerHTML =
+        '<div>' +
+            '<h3 style="margin:0 0 4px;color:var(--navy-dark);">' + esc(currentOpt.name) + '</h3>' +
+            '<div class="muted">' + esc(currentOpt.title) + (currentOpt.specialty ? ' — ' + esc(currentOpt.specialty) : '') + '</div>' +
+        '</div>' +
+        '<div class="doc-stats">' +
+            '<span class="pill">فيديوهات: ' + vCount + '</span>' +
+            '<span class="pill">PDF: ' + pCount + '</span>' +
+            '<span class="pill">ملازم: ' + hCount + '</span>' +
+            '<span class="pill">مراجعات: ' + rCount + '</span>' +
+        '</div>';
+
+    const typeFilter = (document.getElementById('doc-type-filter') || {}).value || '';
+    const filtered = typeFilter ? docItems.filter(function(c) { return c.content_type === typeFilter; }) : docItems;
+
+    const groups = [
+        { key: 'video', label: 'المحاضرات المصورة', empty: 'لا توجد محاضرات مصورة لهذا الدكتور.' },
+        { key: 'pdf', label: 'ملفات PDF', empty: 'لا توجد ملفات PDF لهذا الدكتور.' },
+        { key: 'handout', label: 'الملازم والمذكرات', empty: 'لا توجد ملازم لهذا الدكتور.' },
+        { key: 'review', label: 'المراجعات النهائية', empty: 'لا توجد مراجعات نهائية لهذا الدكتور.' }
+    ];
+
+    const visibleGroups = typeFilter ? groups.filter(function(g) { return g.key === typeFilter; }) : groups;
+    workEl.innerHTML = visibleGroups.map(function(g) {
+        const items = filtered.filter(function(c) { return c.content_type === g.key; });
+        const body = items.length ? items.map(renderContentCard).join('') : '<p class="muted">' + g.empty + '</p>';
+        return '<h3 class="group-title">' + g.label + ' (' + items.length + ')</h3>' + body;
+    }).join('');
+}
 
 /* ================= إدارة الأعضاء (مدير المركز فقط) ================= */
 document.getElementById('admin-add-form').addEventListener('submit', async function(e) {
@@ -1169,4 +1345,5 @@ async function changeMemberRole(nid, newRole) {
 </script>
 </body>
 </html>
+
 
